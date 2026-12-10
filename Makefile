@@ -1,4 +1,4 @@
-MYPY_FLAGS := --python-version 3.10 \
+MYPY_FLAGS := --python-version 3.12 \
 			--warn-return-any \
 			--warn-unused-ignores \
 			--ignore-missing-imports \
@@ -23,17 +23,17 @@ debug:
 # Removes temporary files, caches and the virtual environment
 clean:
 	find . -type d -name "__pycache__" -exec rm -rf {} +
-	rm -rf .mypy_cache
-	rm -rf .venv
+	find . -type f -name "*pyc" -delete
+	rm -rf .mypy_cache .pytest_cache
 
 # Mandatory lint: flake8 + mypy with the exact flags required by the subject
 lint:
-	uv run flake8 src
-	uv run mypy src $(MYPY_FLAGS)
+	uv run flake8 .
+	uv run mypy , $(MYPY_FLAGS)
 
 # Optional stricter lint (mypy --strict)
 lint-strict:
-	uv run flake8 src
-	uv run mypy src --strict $(MYPY_FLAGS)
+	uv run flake8 .
+	uv run mypy . --strict $(MYPY_FLAGS)
 
 .PHONY: install run debug clean lint lint-strict
