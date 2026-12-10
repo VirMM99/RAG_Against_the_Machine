@@ -1,0 +1,11 @@
+[project]
+name = "rag-against-the-machine"
+version = "0.1.0"
+description = "A Retrieval-Augmented Generation system"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fire>=0.7.1",
+    "pydantic>=2.14.4",
+    "tqdm>=4.70.1",
+]
