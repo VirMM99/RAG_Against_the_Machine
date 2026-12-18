@@ -1,0 +1,51 @@
+
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.so
+
+# =========================
+# Virtual environments
+# =========================
+.venv/
+venv/
+env/
+
+# =========================
+# Python tools and caches
+# =========================
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# =========================
+# Environment variables / secrets
+# =========================
+.env
+.env.*
+
+# =========================
+# RAG dataset and generated files
+# =========================
+data/raw/
+data/processed/
+data/output/
+
+# Keep dataset folders and their structure
+!data/datasets/
+!data/datasets/UnansweredQuestions/
+!data/datasets/AnsweredQuestions/
+!data/datasets/**/.gitkeep
+
+# =========================
+# Editors and operating systems
+# =========================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
